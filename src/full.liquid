@@ -1,4 +1,8 @@
 {% assign MAX_HOURS_DISPLAY_TODAY = trmnl.plugin_settings.custom_fields_values.disp_full_today_max_hours | plus: 0 %}
+{% assign DISPLAYED_HOURS_INTERVAL = trmnl.plugin_settings.custom_fields_values.disp_hours_interval | plus: 0 %}
+{% if DISPLAYED_HOURS_INTERVAL < 1 %}
+  {% assign DISPLAYED_HOURS_INTERVAL = 1 %}
+{% endif %}
 {% assign TOMORROW_DISPLAY_HOURS = trmnl.plugin_settings.custom_fields_values.disp_full_tomorrow_hours | split: ',' %}
 {% assign LANG = trmnl.plugin_settings.custom_fields_values.lang %}
 {% assign DATE_FMT_TODAY = trmnl.plugin_settings.custom_fields_values.date_format_today %}
@@ -26,11 +30,16 @@
 
 {% assign today_hourly_indices = '' %}
 {% assign tmp_count = 0 %}
+{% assign skip_count = 0 %}
 {% for time in weather.hourly.time %}
   {% assign time_epoch = time | date: '%s' %}
   {% if time_epoch > epoch_current and tmp_count < MAX_HOURS_DISPLAY_TODAY %}
-    {% assign today_hourly_indices = today_hourly_indices | append: forloop.index0 | append: ',' %}
-    {% assign tmp_count = tmp_count | plus: 1 %}
+    {% assign mod = skip_count | modulo: DISPLAYED_HOURS_INTERVAL %}
+    {% if mod == 0 %}
+      {% assign today_hourly_indices = today_hourly_indices | append: forloop.index0 | append: ',' %}
+      {% assign tmp_count = tmp_count | plus: 1 %}
+    {% endif %}
+    {% assign skip_count = skip_count | plus: 1 %}
   {% endif %}
 {% endfor %}
 {% assign today_hourly_indices = today_hourly_indices | remove_last: ',' | split: ',' %}

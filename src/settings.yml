@@ -89,6 +89,14 @@ custom_fields:
   description: Number of hours to display for today's hourly temperature, counting from current hour. For Full and Half Horizontal Display mode.
   optional: false
   default: 7
+- keyname: disp_hours_interval
+  field_type: number
+  name: "Interval between displayed hours"
+  description: Interval between hours to display for today's hourly temperature. A value of 2 leads to every other hour to be displayed.
+  optional: false
+  default: 1
+  min: 1
+  max: 8
 - keyname: disp_full_tomorrow_hours
   field_type: string
   name: "Full Display: Tomorrow's Hours"
