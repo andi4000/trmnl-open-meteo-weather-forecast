@@ -1,0 +1,21 @@
+{% assign _weather_error = "" %}
+{% unless IDX_0 and IDX_0.current %}
+  {% assign _weather_error = "API returned invalid or missing data" %}
+{% endunless %}
+{% unless IDX_1 %}
+  {% assign _weather_error = "Descriptions API unavailable" %}
+{% endunless %}
+{% unless IDX_2 %}
+  {% assign _weather_error = "Icons API unavailable" %}
+{% endunless %}
+
+{% if _weather_error != blank %}
+<div class="trmnl-error-page" style="text-align:center; padding:40px; font-family:sans-serif;">
+  <h1 style="color:#d9534f; margin-bottom:10px;">Weather Data Unavailable</h1>
+  <p style="font-size:18px; margin-bottom:5px;">{{ _weather_error }}</p>
+  <p style="color:#666; font-size:14px;">Refresh timestamp: {{ trmnl.system.timestamp_utc | date: "%Y-%m-%d %H:%M UTC" }}</p>
+  <p style="color:#666; font-size:14px;">Please check your coordinates and network connection.</p>
+</div>
+{% else %}
+  {% comment %} Original template content follows {% endcomment %}
+{% endif %}
