@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.8.0...v1.9.0) (2026-12-11)
+
+
+### Features
+
+* add error page [#25](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/issues/25) ([2fabb1a](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/commit/2fabb1a557ba65483279e98b7961b7fc2da9a146))
+
 ## [1.8.0](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.7.2...v1.8.0) (2026-12-11)
 
 
