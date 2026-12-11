@@ -1,36 +1,6 @@
-{% comment %}
-  This is mostly copy paste from half_horizontal.liquid, without the COL 2 today
-{% endcomment %}
-
-{% assign MAX_HOURS_DISPLAY_TODAY = 7 %}
-{% assign TOMORROW_DISPLAY_HOURS = '7,9,11,13,15,17,19' | split: ',' %}
-{% assign LANG = trmnl.plugin_settings.custom_fields_values.lang %}
-{% assign DATE_FMT_TODAY = trmnl.plugin_settings.custom_fields_values.date_format_today %}
-{% assign DATE_FMT_TOMORROW = trmnl.plugin_settings.custom_fields_values.date_format_tomorrow %}
-
-{% assign weather = IDX_0 %}
-{% assign descriptions = IDX_1.data %}
-{% assign icons = IDX_2.icons %}
-{% assign icons_base_url = IDX_2.base_url %}
-{% assign translations = IDX_3.translations %}
-
 {% if weather == blank %}
   {% render "page_error" %}
 {% else %}
-
-{% assign code_str_current = weather.current.weather_code | append: '' %}
-
-{% assign icon_current = icons[code_str_current].night %}
-{% if weather.current.is_day == 1 %}
-  {% assign icon_current = icons[code_str_current].day %}
-{% endif %}
-
-{% assign code_str_today = weather.daily.weather_code[0] | append: '' %}
-{% assign icon_today = icons[code_str_today].day %}
-
-{% assign code_str_tomorrow = weather.daily.weather_code[1] | append: '' %}
-{% assign icon_tomorrow = icons[code_str_tomorrow].day %}
-
 <div class="layout layout--col gap--space-between">
   <!-- ROW 1 current and today -->
   <div class="grid">
@@ -70,5 +40,4 @@
   <!-- grid end row 1 -->
 </div>
 <!-- layout end -->
-
 {% endif %}

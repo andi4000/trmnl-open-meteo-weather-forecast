@@ -1,38 +1,11 @@
-{% comment %}
-  This is mostly copy paste from half_horizontal.liquid
-{% endcomment %}
-
-{% assign MAX_HOURS_DISPLAY_TODAY = trmnl.plugin_settings.custom_fields_values.disp_half_vertical_today_max_hours
-  | plus: 0
-%}
-{% assign TOMORROW_DISPLAY_HOURS = '7,9,11,13,15,17,19' | split: ',' %}
-{% assign LANG = trmnl.plugin_settings.custom_fields_values.lang %}
-{% assign DATE_FMT_TODAY = trmnl.plugin_settings.custom_fields_values.date_format_today %}
-{% assign DATE_FMT_TOMORROW = trmnl.plugin_settings.custom_fields_values.date_format_tomorrow %}
-
-{% assign weather = IDX_0 %}
-{% assign descriptions = IDX_1.data %}
-{% assign icons = IDX_2.icons %}
-{% assign icons_base_url = IDX_2.base_url %}
-{% assign translations = IDX_3.translations %}
-
 {% if weather == blank %}
   {% render "page_error" %}
 {% else %}
 
-{% # CURRENT # %}
-{% assign code_str_current = weather.current.weather_code | append: '' %}
-
-{% assign icon_current = icons[code_str_current].night %}
-{% if weather.current.is_day == 1 %}
-  {% assign icon_current = icons[code_str_current].day %}
-{% endif %}
-
-{% assign current_date = weather.current.time | date: '%Y%m%d' %}
-
-{% # TODAY # %}
-{% # build array of indices for today's hours %}
-{% assign epoch_current = weather.current.time | date: '%s' %}
+{% # TODO: implement these stuff on shared.liquid %}
+{% assign MAX_HOURS_DISPLAY_TODAY = trmnl.plugin_settings.custom_fields_values.disp_half_vertical_today_max_hours
+  | plus: 0
+%}
 
 {% assign today_hourly_indices = '' %}
 {% assign tmp_count = 0 %}

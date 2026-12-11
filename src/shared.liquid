@@ -1,3 +1,119 @@
+<!-- BEGIN data wrangling -->
+{% assign MAX_HOURS_DISPLAY_TODAY = trmnl.plugin_settings.custom_fields_values.disp_full_today_max_hours | plus: 0 %}
+{% assign TOMORROW_DISPLAY_HOURS = trmnl.plugin_settings.custom_fields_values.disp_full_tomorrow_hours | split: ',' %}
+{% assign LANG = trmnl.plugin_settings.custom_fields_values.lang %}
+{% assign DATE_FMT_TODAY = trmnl.plugin_settings.custom_fields_values.date_format_today %}
+{% assign DATE_FMT_TOMORROW = trmnl.plugin_settings.custom_fields_values.date_format_tomorrow %}
+
+{% assign weather = IDX_0 %}
+{% assign descriptions = IDX_1.data %}
+{% assign icons = IDX_2.icons %}
+{% assign icons_base_url = IDX_2.base_url %}
+{% assign translations = IDX_3.translations %}
+
+{% # CURRENT # %}
+{% assign code_str_current = weather.current.weather_code | append: '' %}
+
+{% assign icon_current = icons[code_str_current].night %}
+{% if weather.current.is_day == 1 %}
+  {% assign icon_current = icons[code_str_current].day %}
+{% endif %}
+
+{% assign current_date = weather.current.time | date: '%Y%m%d' %}
+
+{% # TODAY # %}
+{% # build array of indices for today's hours %}
+{% assign epoch_current = weather.current.time | date: '%s' %}
+
+{% assign today_hourly_indices = '' %}
+{% assign tmp_count = 0 %}
+{% for time in weather.hourly.time %}
+  {% assign time_epoch = time | date: '%s' %}
+  {% if time_epoch > epoch_current and tmp_count < MAX_HOURS_DISPLAY_TODAY %}
+    {% assign today_hourly_indices = today_hourly_indices | append: forloop.index0 | append: ',' %}
+    {% assign tmp_count = tmp_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+{% assign today_hourly_indices = today_hourly_indices | remove_last: ',' | split: ',' %}
+
+{% # More representative today's icon, instead of the worst weather code of 24h %}
+{% assign today_weather_codes = '' %}
+{% for idx_str in today_hourly_indices %}
+  {% assign idx = idx_str | plus: 0 %}
+  {% assign elem = weather.hourly.weather_code[idx] | append: '' %}
+  {% assign today_weather_codes = today_weather_codes | append: elem | append: ',' %}
+{% endfor %}
+{% assign today_weather_codes = today_weather_codes | remove_last: ',' | split: ',' %}
+{% assign worst_weather_today = today_weather_codes | sort | last %}
+
+{% comment %}
+   {% # See https://github.com/open-meteo/open-meteo/issues/228  %}
+  {% assign code_str_today = weather.daily.weather_code[0] | append: '' %}
+{% endcomment %}
+{% assign code_str_today = worst_weather_today | append: '' %}
+
+{% # Find if worst weather happens during day or night %}
+{% assign worst_weather_today_is_day = 1 %}
+{% for idx_str in today_hourly_indices %}
+  {% assign idx = idx_str | plus: 0 %}
+  {% assign code = weather.hourly.weather_code[idx] | append: '' %}
+  {% if code == worst_weather_today %}
+    {% assign worst_weather_today_is_day = weather.hourly.is_day[idx] %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% assign icon_today = icons[code_str_today].night %}
+{% if worst_weather_today_is_day == 1 %}
+  {% assign icon_today = icons[code_str_today].day %}
+{% endif %}
+
+{% # TOMORROW # %}
+{% # build array of indices for tomorrow's hours %}
+{% assign date_tomorrow = weather.daily.time[1] %}
+
+{% # nested loop to find indices in the weather data json %}
+{% assign tomorrow_hourly_indices = '' %}
+{% for hour in TOMORROW_DISPLAY_HOURS %}
+  {% assign hour_str = hour | prepend: '0' | slice: -2, 2 %}
+  {% assign target_time = date_tomorrow | append: 'T' | append: hour_str | append: ':00' %}
+
+  {% assign idx = -1 %}
+  {% for t in weather.hourly.time %}
+    {% if t == target_time %}
+      {% assign idx = forloop.index0 %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% if idx != -1 %}
+    {% assign tomorrow_hourly_indices = tomorrow_hourly_indices | append: idx | append: ',' %}
+  {% endif %}
+{% endfor %}
+{% assign tomorrow_hourly_indices = tomorrow_hourly_indices | remove_last: ',' | split: ',' %}
+
+{% # More representative tomorrow's icon, instead of the worst weather in 24h %}
+{% assign tomorrow_hourly_range_min = tomorrow_hourly_indices | first %}
+{% assign tomorrow_hourly_range_max = tomorrow_hourly_indices | last %}
+{% assign tomorrow_hourly_range = (tomorrow_hourly_range_min..tomorrow_hourly_range_max) %}
+{% assign tomorrow_weather_codes = '' %}
+{% for idx_str in tomorrow_hourly_indices %}
+  {% assign idx = idx_str | plus: 0 %}
+  {% assign elem = weather.hourly.weather_code[idx] | append: '' %}
+  {% assign tomorrow_weather_codes = tomorrow_weather_codes | append: elem | append: ',' %}
+{% endfor %}
+{% assign tomorrow_weather_codes = tomorrow_weather_codes | remove_last: ',' | split: ',' %}
+{% assign worst_weather_tomorrow = tomorrow_weather_codes | sort | last %}
+
+{% comment %}
+  {% assign code_str_tomorrow = weather.daily.weather_code[1] | append: '' %}
+{% endcomment %}
+{% assign code_str_tomorrow = worst_weather_tomorrow | append: '' %}
+{% assign icon_tomorrow = icons[code_str_tomorrow].day %}
+
+<!-- END data wrangling -->
+
+
+<!-- BEGIN templates -->
 {% template page_error %}
   <div class="layout layout--col layout--center-x layout--center-y">
     <span class="title title--xlarge">:(</span>
@@ -6,3 +122,4 @@
     <span class="description text--large">If you get "429 too many requests", try enabling custom upstream option.</span>
   </div>
 {% endtemplate %}
+<!-- END templates -->
