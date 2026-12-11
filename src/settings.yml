@@ -37,7 +37,7 @@ custom_fields:
 - keyname: use_custom_upstream
   field_type: boolean
   name: Use custom Open-Meteo upstream?
-  description: If you're getting Error Code 429 too many requests, try enabling this.
+  description: If you're getting Error Code 429 too many requests, try enabling this. Then click "reset health" if prompted.
   optional: false
   default: false
   conditional_validation:
