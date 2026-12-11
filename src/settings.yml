@@ -52,8 +52,7 @@ custom_fields:
 - keyname: custom_upstream_url
   field_type: string
   name: Custom Open-Meteo Upstream URL
-  description: Custom upstream to fetch data, e.g. your own open-meteo instance or reverse proxy
-  help_text: <a href="https://github.com/andi4000/cf-om-proxy/" class="underline">Source code</a> for this reverse proxy instance.
+  description: Custom upstream to fetch data, e.g. your own open-meteo instance or reverse proxy. Defaults to my instance. I don't collect data. Source code <a href="https://github.com/andi4000/cf-om-proxy/">here</a>.
   default: https://cf-om-proxy.andi4000.workers.dev
   optional: true
 
