@@ -34,7 +34,7 @@ jobs:
       TAG_NAME: ${{ needs.release.outputs.tag_name }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install zip
         run: sudo apt-get install -y --no-install-recommends zip
