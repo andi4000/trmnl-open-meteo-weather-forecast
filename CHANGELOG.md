@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.7.0...v1.7.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* loosen ruby pin ([40e15d5](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/commit/40e15d5c54cf24b97255b0e50f3e8fc5ebc79b2c))
+
 ## [1.7.0](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.6.0...v1.7.0) (2026-12-11)
 
 
