@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.6.0...v1.7.0) (2026-12-11)
+
+
+### Features
+
+* add option to use custom open-meteo upstream ([27c9a3e](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/commit/27c9a3ea7060c8214020af67e6831aa45dcc5825))
+
 ## [1.6.0](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.5.3...v1.6.0) (2026-02-17)
 
 
