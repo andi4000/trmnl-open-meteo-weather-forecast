@@ -10,6 +10,10 @@
 {% assign icons_base_url = IDX_2.base_url %}
 {% assign translations = IDX_3.translations %}
 
+{% if weather == blank %}
+  {% render "page_error" %}
+{% else %}
+
 {% # CURRENT # %}
 {% assign code_str_current = weather.current.weather_code | append: '' %}
 
@@ -310,3 +314,5 @@
   <!-- grid end row 2 -->
 </div>
 <!-- layout end -->
+
+{% endif %}

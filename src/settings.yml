@@ -32,7 +32,7 @@ custom_fields:
     <br>
     <br>NOTE3: If you're getting Error Code 429 too many requests, try enabling custom upstream option below.
     <br>
-    <br>Report bugs and translation issues on GitHub link below. I'm not very active on discord, sorry.
+    <br>Report bugs and translation issues on GitHub link below. I very rarely check discord, sorry.
   github_url: https://github.com/andi4000/trmnl-open-meteo-weather-forecast
 - keyname: use_custom_upstream
   field_type: boolean

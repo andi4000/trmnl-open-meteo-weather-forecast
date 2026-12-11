@@ -14,6 +14,10 @@
 {% assign icons_base_url = IDX_2.base_url %}
 {% assign translations = IDX_3.translations %}
 
+{% if weather == blank %}
+  {% render "page_error" %}
+{% else %}
+
 {% assign code_str_current = weather.current.weather_code | append: '' %}
 
 {% assign icon_current = icons[code_str_current].night %}
@@ -66,3 +70,5 @@
   <!-- grid end row 1 -->
 </div>
 <!-- layout end -->
+
+{% endif %}
