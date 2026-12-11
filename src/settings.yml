@@ -12,7 +12,7 @@ dark_mode: 'no'
 static_data: ''
 strategy: polling
 polling_verb: get
-polling_url: "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}{% if unit_temperature == 'fahrenheit' %}&temperature_unit=fahrenheit{% endif %}&daily=weather_code,sunrise,sunset,temperature_2m_max,temperature_2m_min&hourly=temperature_2m,weather_code,is_day&models=best_match&current=temperature_2m,is_day,weather_code&timezone=auto&forecast_days=3\r\nhttps://andi4000.github.io/weather-app-assets/open-meteo/descriptions.v1.json\nhttps://andi4000.github.io/weather-app-assets/open-meteo/iconsmapping.v1.json\nhttps://andi4000.github.io/weather-app-assets/i18n.json"
+polling_url: "{% if use_custom_upstream %}{{custom_upstream_url}}{% else %}https://api.open-meteo.com{% endif %}/v1/forecast?latitude={{lat}}&longitude={{lon}}{% if unit_temperature == 'fahrenheit' %}&temperature_unit=fahrenheit{% endif %}&daily=weather_code,sunrise,sunset,temperature_2m_max,temperature_2m_min&hourly=temperature_2m,weather_code,is_day&models=best_match&current=temperature_2m,is_day,weather_code&timezone=auto&forecast_days=3\r\nhttps://andi4000.github.io/weather-app-assets/open-meteo/descriptions.v1.json\nhttps://andi4000.github.io/weather-app-assets/open-meteo/iconsmapping.v1.json\nhttps://andi4000.github.io/weather-app-assets/i18n.json"
 polling_headers: ''
 refresh_interval: 15
 id: 112422
@@ -30,8 +30,33 @@ custom_fields:
     <br>
     <br>NOTE2: Make sure your instance has refresh interval of 15 min, instead of 1x/day.
     <br>
-    <br>Report bugs and translation issues on GitHub link below.
+    <br>NOTE3: If you're getting Error Code 429 too many requests, try enabling custom upstream option below.
+    <br>
+    <br>Report bugs and translation issues on GitHub link below. I'm not very active on discord, sorry.
   github_url: https://github.com/andi4000/trmnl-open-meteo-weather-forecast
+- keyname: use_custom_upstream
+  field_type: boolean
+  name: Use custom Open-Meteo upstream?
+  description: If you're getting Error Code 429 too many requests, try enabling this.
+  optional: false
+  default: false
+  conditional_validation:
+    - when: true
+      visible:
+        - custom_upstream_url
+      required:
+        - custom_upstream_url
+    - when: false
+      hidden:
+        - custom_upstream_url
+- keyname: custom_upstream_url
+  field_type: string
+  name: Custom Open-Meteo Upstream URL
+  description: Custom upstream to fetch data, e.g. your own open-meteo instance or reverse proxy
+  help_text: <a href="https://github.com/andi4000/cf-om-proxy/" class="underline">Source code</a> for this reverse proxy instance.
+  default: https://cf-om-proxy.andi4000.workers.dev
+  optional: true
+
 - keyname: lat
   optional: false
   field_type: string
