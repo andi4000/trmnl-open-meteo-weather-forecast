@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.9.0...v1.9.1) (2026-12-12)
+
+
+### Miscellaneous Chores
+
+* release 1.9.1 ([4e85d86](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/commit/4e85d86b5cd28b97217ed4ed21d1dc22f79b5d45))
+
 ## [1.9.0](https://github.com/andi4000/trmnl-open-meteo-weather-forecast/compare/v1.8.0...v1.9.0) (2026-12-11)
 
 
